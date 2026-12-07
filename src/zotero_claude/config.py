@@ -1,0 +1,120 @@
+"""Settings, all overridable by environment variable.
+
+Nothing here is specific to one person's library. Libraries are discovered from
+the running Zotero, and every default is chosen so the server does something
+sensible on a machine it has never seen.
+"""
+
+from __future__ import annotations
+
+import os
+import re
+from dataclasses import dataclass
+from pathlib import Path
+
+DEFAULT_API_BASE = "http://127.0.0.1:23119"
+
+# Zotero falls back to Chicago when no style is named, which surprises people.
+# Naming a style explicitly on every request avoids that, so a default is set
+# here rather than left to Zotero.
+DEFAULT_STYLE = "http://www.zotero.org/styles/apa"
+
+# Zotero installs a style it does not have when one is requested, which means a
+# typo can permanently add a style to someone's library and costs a network
+# round trip. Requests are checked against the installed list first.
+APP_NAME = "Claude (zotero-claude)"
+
+
+def find_data_dir() -> str:
+    """Locate Zotero's data directory.
+
+    Zotero records a custom location in its profile preferences, so that is
+    checked before falling back to the default beside the user's home
+    directory. The directory holds the CSL styles and the attachment storage.
+    """
+    profiles = Path.home() / "Library" / "Application Support" / "Zotero" / "Profiles"
+    if not profiles.is_dir():
+        # Linux and Windows profile locations.
+        for candidate in (Path.home() / ".zotero" / "zotero", Path.home() / "Zotero"):
+            if candidate.is_dir():
+                profiles = candidate
+                break
+
+    for prefs in profiles.glob("*/prefs.js") if profiles.is_dir() else []:
+        try:
+            text = prefs.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        match = re.search(r'user_pref\("extensions\.zotero\.dataDir",\s*"(.*?)"\)', text)
+        if match:
+            return match.group(1)
+
+    return str(Path.home() / "Zotero")
+
+
+def _number(name: str, default: float) -> float:
+    """A positive number from the environment, or the default if it is unset or not one."""
+    try:
+        value = float(os.environ.get(name, default))
+    except ValueError:
+        return default
+    return value if value > 0 else default
+
+
+def _list(name: str) -> list[str]:
+    raw = os.environ.get(name, "")
+    return [part.strip() for part in raw.split(",") if part.strip()]
+
+
+@dataclass(frozen=True)
+class Settings:
+    """How this server should behave on this machine."""
+
+    api_base: str = DEFAULT_API_BASE
+    default_style: str = DEFAULT_STYLE
+    app_name: str = APP_NAME
+
+    # Where Zotero keeps its styles and attachment storage.
+    data_dir: str = ""
+
+    # Which libraries writes may touch. "user" means the personal library only,
+    # which is the default because group libraries are shared with colleagues
+    # and a mistake there is visible to other people. "all" allows any library
+    # Zotero can edit. A comma-separated list of ids allows exactly those.
+    write_scope: str = "user"
+    write_libraries: tuple[str, ...] = ()
+
+    request_timeout: float = 30.0
+
+    @classmethod
+    def from_env(cls) -> Settings:
+        return cls(
+            api_base=os.environ.get("ZOTERO_CLAUDE_API_BASE", DEFAULT_API_BASE).rstrip("/"),
+            data_dir=os.environ.get("ZOTERO_CLAUDE_DATA_DIR") or find_data_dir(),
+            default_style=os.environ.get("ZOTERO_CLAUDE_STYLE", DEFAULT_STYLE),
+            app_name=os.environ.get("ZOTERO_CLAUDE_APP_NAME", APP_NAME),
+            write_scope=os.environ.get("ZOTERO_CLAUDE_WRITE_SCOPE", "user").strip().lower(),
+            write_libraries=tuple(_list("ZOTERO_CLAUDE_WRITE_LIBRARIES")),
+            request_timeout=_number("ZOTERO_CLAUDE_TIMEOUT", 30.0),
+        )
+
+    def may_write_to(self, library_type: str, library_id: str) -> bool:
+        if self.write_scope == "none":
+            return False
+        if self.write_scope == "all":
+            return True
+        if self.write_libraries and str(library_id) in self.write_libraries:
+            return True
+        return library_type == "user"
+
+    def write_scope_description(self) -> str:
+        if self.write_scope == "none":
+            return "writing is disabled"
+        if self.write_scope == "all":
+            return "any library you can edit"
+        if self.write_libraries:
+            return "your personal library and libraries " + ", ".join(self.write_libraries)
+        return "your personal library only"
+
+
+settings = Settings.from_env()

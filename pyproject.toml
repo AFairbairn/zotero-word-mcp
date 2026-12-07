@@ -1,0 +1,64 @@
+[project]
+name = "zotero-claude"
+version = "0.2.0"
+description = "MCP server that gives Claude a local Zotero library, including group libraries, and live Zotero citation fields in Microsoft Word."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Andrew Fairbairn" }]
+keywords = ["zotero", "mcp", "claude", "citations", "microsoft-word", "reference-manager"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Text Processing",
+]
+
+# Tested against the versions in uv.lock. FastMCP and pyzotero change their
+# APIs between major versions, so those are capped.
+dependencies = [
+    "fastmcp>=4.0,<5",
+    "pyzotero>=1.15.2,<2",
+    "lxml>=5.0",
+    "httpx>=0.27",
+    "pypdf>=5.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/AFairbairn/zotero-claude"
+Issues = "https://github.com/AFairbairn/zotero-claude/issues"
+
+[project.scripts]
+zotero-claude = "zotero_claude.server:main"
+
+[dependency-groups]
+dev = ["pytest>=8.0", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/zotero_claude"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+# Tool parameter descriptions are long by nature.
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# The AppleScript sources hold tabs and long lines that are part of the script.
+"src/zotero_claude/word/inword.py" = ["W191", "E101"]
