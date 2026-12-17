@@ -5,9 +5,9 @@ and gives Claude, or another AI app that supports MCP, access to the Zotero
 library on your computer, including shared group libraries. The citations
 renumber and restyle like ones you added with Zotero's Word plugin.
 
-Other Zotero MCP servers search and edit a library. This one also cites in
-Word: Claude names a phrase in your document and the items that support it,
-and a real Zotero field goes in after the phrase.
+Other Zotero MCP servers search and edit a library. This one also puts real
+Zotero citation fields into Word documents, either into the .docx while Word
+is closed or into a document open in Word.
 
 > **This project is vibecoded.** Claude wrote the code, directed and tested by
 > a researcher, not a professional software developer. It has automated tests
@@ -36,12 +36,15 @@ project or by Anthropic.
 - **Edit.** Add items from a DOI, or from metadata for items without one.
   Correct metadata and item types, add notes and tags, remove tags, attach PDFs
   from a file or a URL, and merge duplicates.
-- **Cite.** Render citations and bibliographies in any style Zotero has
-  installed. Insert citations into a document open in Word: Claude names a
-  phrase and the items that support it, and a real Zotero field goes in after
-  the phrase, through Word. The first citation also adds a bibliography field.
-  For a .docx that a script builds, `word_citation_field` returns the field
-  XML, so the file opens in Word ready for Zotero's Refresh.
+- **Cite in Word, with Word closed.** Claude writes or edits a manuscript's
+  text and citations together in the .docx file. `word_citation_field` gives
+  each citation as a real Zotero field, so the file opens in Word ready for
+  Zotero's Refresh. It refuses if the file is open in Word.
+- **Cite in Word, with the document open.** Claude names a phrase and the
+  items that support it, and a real Zotero field goes in after the phrase,
+  through Word. The first citation also adds a bibliography field.
+- **Format.** Render citations and bibliographies in any style Zotero has
+  installed.
 
 ## Requirements
 
@@ -54,8 +57,7 @@ project or by Anthropic.
 - The Zotero tools work on macOS, Windows and Linux. The tests run on all
   three.
 - Citing in a document open in Word needs macOS, Microsoft Word, and Zotero's
-  Word plugin. On Windows and Linux, `word_citation_field` still builds
-  citation fields for a .docx that a script writes.
+  Word plugin. Citing with Word closed works on any system.
 
 ## Install
 
@@ -152,6 +154,10 @@ where they can be restored.
 highlights are not copied.
 
 ## How the Word citing works
+
+With Word closed, the citations are ordinary Zotero fields written into the
+.docx. Nothing else is needed: Word opens the file as normal, and Zotero's
+Refresh formats the citations and builds the reference list.
 
 A document open in Word is changed only through Word. Word keeps its own copy
 of an open document, and for a file in OneDrive that copy comes from the

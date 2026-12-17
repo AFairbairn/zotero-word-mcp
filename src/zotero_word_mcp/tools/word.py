@@ -226,21 +226,32 @@ def word_citation_field(
     style: Annotated[
         str | None,
         Field(
-            description="Also return the document properties that set this style, such as 'nature', for a new document."
+            description="Also return the document properties that set this style, such as 'nature', for a document that has no Zotero style yet."
         ),
     ] = None,
+    document: Annotated[
+        str | None,
+        Field(description="Path of the .docx being edited. The call refuses if Word has it open."),
+    ] = None,
 ) -> dict[str, Any]:
-    """Build a Zotero citation field for a .docx that a script is writing.
+    """Build a Zotero citation field to write into a .docx while Word is closed.
 
-    Returns the field as WordprocessingML runs (`ooxml`), to put inside a
-    `w:p` where the citation belongs, plus the field code and placeholder text.
-    A document built this way needs no conversion: opened in Word, Zotero's
-    Refresh formats it. With `style`, `document_properties` lists the custom
-    properties (name, value) that give a new document its citation style.
+    This is the route for editing a manuscript's text and citations together:
+    edit the .docx file and put each field's `ooxml` inside the `w:p` where the
+    citation belongs. Returns the field as WordprocessingML runs, plus the
+    field code and placeholder text. Opened in Word, Zotero's Refresh formats
+    it. With `style`, `document_properties` lists the custom properties (name,
+    value) that give a document its citation style.
 
-    Only for files not open in Word. To cite in an open document, use
-    word_insert_citations.
+    Only for files not open in Word: Word saves its own copy over an edit
+    made on disk. Pass `document` to have that checked. To cite in a document
+    that is open, use word_insert_citations.
     """
+    if document and word.is_open_in_word(document):
+        raise PermissionError(
+            f"{document} is open in Word, so an edit to the file would be lost when Word saves. "
+            "Close it in Word first, or cite with word_insert_citations."
+        )
     lookup = _lookup()
     citation = build_citation(_cited(sources, library), lookup)
     result: dict[str, Any] = {

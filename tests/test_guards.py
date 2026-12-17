@@ -134,3 +134,23 @@ def test_windows_data_dir_backslashes_are_unescaped(tmp_path, monkeypatch):
     monkeypatch.setattr(Path, "home", lambda: tmp_path)
     monkeypatch.delenv("APPDATA", raising=False)
     assert find_data_dir() == "C:\\Users\\me\\Zotero"
+
+
+class TestOpenInWord:
+    def test_lock_file_means_open(self, tmp_path):
+        doc = tmp_path / "Manuscript.docx"
+        doc.write_bytes(b"")
+        (tmp_path / "~$nuscript.docx").write_bytes(b"")
+        assert applescript.is_open_in_word(str(doc))
+
+    def test_short_name_lock_file(self, tmp_path):
+        doc = tmp_path / "a.docx"
+        doc.write_bytes(b"")
+        (tmp_path / "~$a.docx").write_bytes(b"")
+        assert applescript.is_open_in_word(str(doc))
+
+    def test_no_lock_file_and_not_listed_means_closed(self, tmp_path, monkeypatch):
+        doc = tmp_path / "Manuscript.docx"
+        doc.write_bytes(b"")
+        monkeypatch.setattr(applescript, "is_running", lambda: False)
+        assert not applescript.is_open_in_word(str(doc))

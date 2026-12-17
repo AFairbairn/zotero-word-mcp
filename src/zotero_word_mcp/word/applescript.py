@@ -144,6 +144,28 @@ def local_path(path: str, cloud_storage: Path = CLOUD_STORAGE) -> str:
     return path
 
 
+def is_open_in_word(path: str) -> bool:
+    """Whether Word has this file open, so that editing it on disk would be lost.
+
+    Word keeps a lock file named ``~$`` plus the file name, with the first two
+    characters dropped from a longer name, beside every document it has open,
+    on macOS and Windows alike. On macOS the open documents are also asked for.
+    """
+    file = Path(path).expanduser()
+    for lock in (f"~${file.name}", f"~${file.name[2:]}"):
+        if (file.parent / lock).exists():
+            return True
+    if sys.platform != "darwin":
+        return False
+    try:
+        if not is_running():
+            return False
+        target = file.resolve()
+        return any(Path(d.path).resolve() == target for d in list_documents() if d.exists_on_disk)
+    except WordError:
+        return False
+
+
 def list_documents() -> list[WordDocument]:
     """Every document currently open in Word."""
     raw = run_script(LIST_SCRIPT)
