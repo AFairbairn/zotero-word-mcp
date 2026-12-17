@@ -24,7 +24,9 @@ def zotero_status() -> dict[str, Any]:
     health = client().check()
     return {
         **health,
-        "libraries": [lib.describe() for lib in client().libraries],
+        "libraries": [
+            {**lib.describe(), "can_change": client().may_write(lib)} for lib in client().libraries
+        ],
         "default_style": settings.default_style,
         "writes_allowed_to": settings.write_scope_description(),
     }

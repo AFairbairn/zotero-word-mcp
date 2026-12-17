@@ -83,12 +83,15 @@ Claude can read every group library you belong to. It can only change your
 personal library until you allow more, because a group library is shared and
 a change there is visible to everyone in the group.
 
-To allow particular groups, find their ids with the `zotero_status` tool and
-list them in `ZOTERO_CLAUDE_WRITE_LIBRARIES`:
+To allow particular groups, list them by name in
+`ZOTERO_CLAUDE_WRITE_LIBRARIES`, separated by commas. Group ids work too.
+`zotero_status` lists your groups and shows which ones Claude can change.
 
 ```json
-"env": { "ZOTERO_CLAUDE_WRITE_LIBRARIES": "1234567,7654321" }
+"env": { "ZOTERO_CLAUDE_WRITE_LIBRARIES": "Journal Club, Lab Papers" }
 ```
+
+To allow every group you can edit, set `ZOTERO_CLAUDE_WRITE_SCOPE` to `all`.
 
 ## Settings
 
@@ -98,7 +101,7 @@ All optional, set as environment variables.
 |---|---|---|
 | `ZOTERO_CLAUDE_STYLE` | `apa` | Citation style for new documents, by name or style id |
 | `ZOTERO_CLAUDE_WRITE_SCOPE` | `user` | `user` (personal library), `all` (every library you can edit), or `none` |
-| `ZOTERO_CLAUDE_WRITE_LIBRARIES` | none | Comma-separated group ids that may also be changed |
+| `ZOTERO_CLAUDE_WRITE_LIBRARIES` | none | Group names or ids, separated by commas, that may also be changed |
 | `ZOTERO_CLAUDE_DATA_DIR` | found automatically | Zotero's data directory |
 | `ZOTERO_CLAUDE_API_BASE` | `http://127.0.0.1:23119` | Where Zotero listens |
 | `ZOTERO_CLAUDE_TIMEOUT` | `30` | Seconds to wait for Zotero |

@@ -23,6 +23,11 @@ class TestWriteScope:
         assert s.may_write_to("group", "123")
         assert not s.may_write_to("group", "456")
 
+    def test_groups_can_be_named(self):
+        s = Settings(write_libraries=("Journal Club",))
+        assert s.may_write_to("group", "123", "journal club")
+        assert not s.may_write_to("group", "456", "Other Group")
+
     def test_none_blocks_everything(self):
         assert not Settings(write_scope="none").may_write_to("user", "0")
 

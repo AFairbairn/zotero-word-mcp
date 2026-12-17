@@ -309,7 +309,7 @@ def copy_to_library(
 
     # Zotero links both copies. The original is only changed where writes are allowed.
     linked_back = False
-    if client.settings.may_write_to(src.library_type, src.library_id):
+    if client.may_write(src):
         relations = {k: _as_list(v) for k, v in (data.get("relations") or {}).items()}
         new_uri = item_uri(
             {"key": new_key, "library": {"type": dst.library_type, "id": _library_id(client, dst)}}

@@ -198,9 +198,13 @@ class ZoteroClient:
             self.authorize_writes()
 
     def require_write_access(self, library: Library) -> None:
-        if not self.settings.may_write_to(library.library_type, library.library_id):
+        if not self.may_write(library):
             raise WriteNotPermitted(
-                f"Writing to {library.name} is not allowed. "
-                f"This server is configured to write to {self.settings.write_scope_description()}. "
-                "Change ZOTERO_CLAUDE_WRITE_SCOPE or ZOTERO_CLAUDE_WRITE_LIBRARIES to allow more."
+                f"Changing {library.name} is not allowed. This server may change "
+                f"{self.settings.write_scope_description()}. To allow it, add "
+                f'"{library.name}" to ZOTERO_CLAUDE_WRITE_LIBRARIES in the server\'s settings '
+                "and restart Claude, or set ZOTERO_CLAUDE_WRITE_SCOPE to all."
             )
+
+    def may_write(self, library: Library) -> bool:
+        return self.settings.may_write_to(library.library_type, library.library_id, library.name)

@@ -80,7 +80,8 @@ class Settings:
     # Which libraries writes may touch. "user" means the personal library only,
     # which is the default because group libraries are shared with colleagues
     # and a mistake there is visible to other people. "all" allows any library
-    # Zotero can edit. A comma-separated list of ids allows exactly those.
+    # Zotero can edit. write_libraries also allows groups by id or by name,
+    # such as "Journal Club", so nobody has to look an id up.
     write_scope: str = "user"
     write_libraries: tuple[str, ...] = ()
 
@@ -98,22 +99,21 @@ class Settings:
             request_timeout=_number("ZOTERO_CLAUDE_TIMEOUT", 30.0),
         )
 
-    def may_write_to(self, library_type: str, library_id: str) -> bool:
+    def may_write_to(self, library_type: str, library_id: str, name: str = "") -> bool:
         if self.write_scope == "none":
             return False
-        if self.write_scope == "all":
+        if self.write_scope == "all" or library_type == "user":
             return True
-        if self.write_libraries and str(library_id) in self.write_libraries:
-            return True
-        return library_type == "user"
+        allowed = {entry.casefold() for entry in self.write_libraries}
+        return str(library_id) in allowed or (bool(name) and name.strip().casefold() in allowed)
 
     def write_scope_description(self) -> str:
         if self.write_scope == "none":
-            return "writing is disabled"
+            return "no library"
         if self.write_scope == "all":
             return "any library you can edit"
         if self.write_libraries:
-            return "your personal library and libraries " + ", ".join(self.write_libraries)
+            return "your personal library and " + ", ".join(self.write_libraries)
         return "your personal library only"
 
 
