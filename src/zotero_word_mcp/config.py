@@ -7,6 +7,7 @@ sensible on a machine it has never seen.
 
 from __future__ import annotations
 
+import json
 import os
 import re
 from dataclasses import dataclass
@@ -48,7 +49,9 @@ def find_data_dir() -> str:
             continue
         match = re.search(r'user_pref\("extensions\.zotero\.dataDir",\s*"(.*?)"\)', text)
         if match:
-            return match.group(1)
+            # prefs.js holds a JavaScript string, so a Windows path has its
+            # backslashes doubled.
+            return json.loads(f'"{match.group(1)}"')
 
     return str(Path.home() / "Zotero")
 

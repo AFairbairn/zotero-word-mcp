@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import httpx
 import pytest
 
@@ -118,6 +120,17 @@ def test_data_dir_is_read_from_the_profile_on_each_system(tmp_path, monkeypatch,
     prefs = tmp_path / profiles / "abc.default" / "prefs.js"
     prefs.parent.mkdir(parents=True)
     prefs.write_text('user_pref("extensions.zotero.dataDir", "/data/zotero");\n')
-    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setattr(Path, "home", lambda: tmp_path)
     monkeypatch.delenv("APPDATA", raising=False)
     assert find_data_dir() == "/data/zotero"
+
+
+def test_windows_data_dir_backslashes_are_unescaped(tmp_path, monkeypatch):
+    from zotero_word_mcp.config import find_data_dir
+
+    prefs = tmp_path / "AppData/Roaming/Zotero/Zotero/Profiles/abc.default/prefs.js"
+    prefs.parent.mkdir(parents=True)
+    prefs.write_text('user_pref("extensions.zotero.dataDir", "C:\\\\Users\\\\me\\\\Zotero");\n')
+    monkeypatch.setattr(Path, "home", lambda: tmp_path)
+    monkeypatch.delenv("APPDATA", raising=False)
+    assert find_data_dir() == "C:\\Users\\me\\Zotero"
