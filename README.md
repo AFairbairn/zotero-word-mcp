@@ -51,8 +51,11 @@ project or by Anthropic.
   applications on this computer to communicate with Zotero"**. Nothing works
   without this.
 - Python 3.11 or later, and [uv](https://docs.astral.sh/uv/).
-- The Word tools need macOS, Microsoft Word, and Zotero's Word plugin. The
-  Zotero tools work on any system.
+- The Zotero tools work on macOS, Windows and Linux. The tests run on all
+  three.
+- Citing in a document open in Word needs macOS, Microsoft Word, and Zotero's
+  Word plugin. On Windows and Linux, `word_citation_field` still builds
+  citation fields for a .docx that a script writes.
 
 ## Install
 
