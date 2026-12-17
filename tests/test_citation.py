@@ -85,20 +85,20 @@ class TestBuildCitation:
         assert data["citationItems"] == [{"uris": ["http://zotero.org/groups/1234567/items/ABCD2345"]}]
 
     def test_plain_citation_matches_the_visible_text(self):
-        citation = build_citation([source("user/HUGHES"), source("user/GUO")], fake_lookup)
+        citation = build_citation([source("user/SMITH"), source("user/JONES")], fake_lookup)
         props = field_json(citation)["properties"]
-        assert citation.display_text == "(Hughes et al., 2022; Guo et al., 2022)"
+        assert citation.display_text == "(Smith et al., 2022; Jones et al., 2022)"
         assert props["plainCitation"] == citation.display_text
         assert props["formattedCitation"] == citation.display_text
 
     def test_lookup_supplies_uri_and_item_data(self):
-        item = field_json(build_citation([source("user/HUGHES")], fake_lookup))["citationItems"][0]
-        assert item["uris"] == ["http://zotero.org/users/7654321/items/HUGHES"]
-        assert item["itemData"]["title"] == "HUGHES"
+        item = field_json(build_citation([source("user/SMITH")], fake_lookup))["citationItems"][0]
+        assert item["uris"] == ["http://zotero.org/users/7654321/items/SMITH"]
+        assert item["itemData"]["title"] == "SMITH"
 
     def test_options_reach_the_field_and_the_placeholder(self):
         citation = build_citation(
-            [source("user/HUGHES", prefix="see", locator="p. 4", suppress_author=True)],
+            [source("user/SMITH", prefix="see", locator="p. 4", suppress_author=True)],
             fake_lookup,
         )
         item = field_json(citation)["citationItems"][0]

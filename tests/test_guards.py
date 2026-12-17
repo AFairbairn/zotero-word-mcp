@@ -24,8 +24,8 @@ class TestWriteScope:
         assert not s.may_write_to("group", "456")
 
     def test_groups_can_be_named(self):
-        s = Settings(write_libraries=("Journal Club",))
-        assert s.may_write_to("group", "123", "journal club")
+        s = Settings(write_libraries=("Lab Papers",))
+        assert s.may_write_to("group", "123", "lab papers")
         assert not s.may_write_to("group", "456", "Other Group")
 
     def test_none_blocks_everything(self):
@@ -102,3 +102,22 @@ class TestDocuments:
 def test_references_heading_must_be_the_whole_line():
     text = "Contents\nReferences\t12\nIntro\nReferences to earlier work\nReferences\nEnd"
     assert inword._references_heading(text) == "References"
+
+
+@pytest.mark.parametrize(
+    "profiles",
+    [
+        "Library/Application Support/Zotero/Profiles",
+        "AppData/Roaming/Zotero/Zotero/Profiles",
+        ".zotero/zotero",
+    ],
+)
+def test_data_dir_is_read_from_the_profile_on_each_system(tmp_path, monkeypatch, profiles):
+    from zotero_claude.config import find_data_dir
+
+    prefs = tmp_path / profiles / "abc.default" / "prefs.js"
+    prefs.parent.mkdir(parents=True)
+    prefs.write_text('user_pref("extensions.zotero.dataDir", "/data/zotero");\n')
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.delenv("APPDATA", raising=False)
+    assert find_data_dir() == "/data/zotero"

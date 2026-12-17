@@ -18,7 +18,7 @@ def source(relations=None):
             "version": 9,
             "itemType": "journalArticle",
             "title": "A paper",
-            "tags": [{"tag": "soundscape"}],
+            "tags": [{"tag": "example"}],
             "collections": ["MINE1"],
             "relations": relations or {},
             "dateAdded": "2024-01-01T00:00:00Z",
@@ -30,7 +30,7 @@ def source(relations=None):
 def test_copy_keeps_metadata_and_tags():
     body = copy_body(source()["data"], "http://zotero.org/users/42/items/SRC1", "GRP1")
     assert body["title"] == "A paper"
-    assert body["tags"] == [{"tag": "soundscape"}]
+    assert body["tags"] == [{"tag": "example"}]
     assert body["itemType"] == "journalArticle"
 
 

@@ -254,7 +254,7 @@ def integration_command(document: WordDocument, command: str, timeout: float = 2
             params={
                 "agent": AGENT,
                 "command": command,
-                "document": "/Applications/Microsoft Word.app",
+                "document": _word_app_path(),
             },
             timeout=timeout,
             trust_env=False,
@@ -268,6 +268,14 @@ def integration_command(document: WordDocument, command: str, timeout: float = 2
         "command": command,
         "document": document.name,
     }
+
+
+def _word_app_path() -> str:
+    """Where Word is installed, which Zotero's Word command expects."""
+    try:
+        return run_script(f'POSIX path of (path to application "{APP}")').strip().rstrip("/")
+    except WordError:
+        return "/Applications/Microsoft Word.app"
 
 
 def set_document_style(document: WordDocument, timeout: float = 20.0) -> dict:

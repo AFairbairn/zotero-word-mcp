@@ -44,7 +44,7 @@ class TestDoiNormalisation:
     def test_forms_of_the_same_doi_match(self):
         from zotero_claude.zotero.search import normalise_doi
 
-        bare = "10.1016/j.ufug.2021.127187"
+        bare = "10.1000/j.example.2021.100123"
         for form in (
             bare,
             f"https://doi.org/{bare}",
@@ -64,4 +64,4 @@ class TestDoiNormalisation:
         from zotero_claude.zotero.search import normalise_doi
 
         # A preprint and its published version are separate works.
-        assert normalise_doi("10.21203/rs.3.rs-3659746/v1") != normalise_doi("10.1038/s44284-024-00126-5")
+        assert normalise_doi("10.1000/preprint.123/v1") != normalise_doi("10.1000/journal.2024.456")

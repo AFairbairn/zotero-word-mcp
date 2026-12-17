@@ -88,7 +88,7 @@ To allow particular groups, list them by name in
 `zotero_status` lists your groups and shows which ones Claude can change.
 
 ```json
-"env": { "ZOTERO_CLAUDE_WRITE_LIBRARIES": "Journal Club, Lab Papers" }
+"env": { "ZOTERO_CLAUDE_WRITE_LIBRARIES": "Lab Papers, Reading Group" }
 ```
 
 To allow every group you can edit, set `ZOTERO_CLAUDE_WRITE_SCOPE` to `all`.
@@ -154,7 +154,7 @@ a later change lost citations.
 The document is never closed or reopened, so Word's undo history survives.
 
 Each field carries the item's Zotero URI and its CSL data from your library.
-The placeholder text, such as `(Hughes et al., 2022)`, is also stored as the
+The placeholder text, such as `(Smith et al., 2022)`, is also stored as the
 field's `plainCitation`, so Zotero reformats it on refresh without asking
 whether you edited it. Zotero does the formatting, numbering and ordering.
 

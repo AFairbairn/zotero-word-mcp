@@ -32,15 +32,16 @@ def find_data_dir() -> str:
     checked before falling back to the default beside the user's home
     directory. The directory holds the CSL styles and the attachment storage.
     """
-    profiles = Path.home() / "Library" / "Application Support" / "Zotero" / "Profiles"
-    if not profiles.is_dir():
-        # Linux and Windows profile locations.
-        for candidate in (Path.home() / ".zotero" / "zotero", Path.home() / "Zotero"):
-            if candidate.is_dir():
-                profiles = candidate
-                break
+    home = Path.home()
+    appdata = Path(os.environ.get("APPDATA") or home / "AppData" / "Roaming")
+    candidates = (
+        home / "Library" / "Application Support" / "Zotero" / "Profiles",  # macOS
+        appdata / "Zotero" / "Zotero" / "Profiles",  # Windows
+        home / ".zotero" / "zotero",  # Linux
+    )
+    profiles = next((c for c in candidates if c.is_dir()), None)
 
-    for prefs in profiles.glob("*/prefs.js") if profiles.is_dir() else []:
+    for prefs in profiles.glob("*/prefs.js") if profiles else []:
         try:
             text = prefs.read_text(encoding="utf-8", errors="replace")
         except OSError:
@@ -81,7 +82,7 @@ class Settings:
     # which is the default because group libraries are shared with colleagues
     # and a mistake there is visible to other people. "all" allows any library
     # Zotero can edit. write_libraries also allows groups by id or by name,
-    # such as "Journal Club", so nobody has to look an id up.
+    # such as "Lab Papers", so nobody has to look an id up.
     write_scope: str = "user"
     write_libraries: tuple[str, ...] = ()
 

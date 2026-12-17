@@ -6,7 +6,7 @@ A field built here looks like one Zotero made itself:
   local API. Zotero matches on the URI when it refreshes, and falls back to
   the embedded data on a machine that does not have the item.
 * ``properties.formattedCitation`` and ``plainCitation`` both hold the
-  placeholder shown in the document, such as ``(Hughes et al., 2022)``.
+  placeholder shown in the document, such as ``(Smith et al., 2022)``.
   Zotero compares ``plainCitation`` with the visible text to decide whether
   someone edited the citation by hand. They match, so Zotero reformats the
   field on refresh without asking.
@@ -46,7 +46,7 @@ class ItemInfo:
     """What a citation needs to know about one item."""
 
     uri: str
-    label: str = ""  # e.g. "Hughes et al., 2022"
+    label: str = ""  # e.g. "Smith et al., 2022"
     year: str = ""
     item_data: dict | None = None
 
