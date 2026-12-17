@@ -277,7 +277,7 @@ def copy_to_library(
                 if path is None or not path.is_file():
                     skipped.append({"title": label, "reason": "the file is not on this computer"})
                     continue
-                with tempfile.TemporaryDirectory(prefix="zotero-claude-") as tmp:
+                with tempfile.TemporaryDirectory(prefix="zotero-word-mcp-") as tmp:
                     # The uploader names the stored file after the path it is given.
                     staged = Path(tmp) / (cd.get("filename") or path.name)
                     staged.write_bytes(path.read_bytes())

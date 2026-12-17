@@ -7,7 +7,7 @@ explained, and reading library-qualified item references.
 
 from __future__ import annotations
 
-from zotero_claude.zotero.cite import is_numbered, split_ref
+from zotero_word_mcp.zotero.cite import is_numbered, split_ref
 
 
 class TestSplitRef:
@@ -42,7 +42,7 @@ class TestDoiNormalisation:
     """Zotero stores whatever a source gave it, so the same DOI takes many forms."""
 
     def test_forms_of_the_same_doi_match(self):
-        from zotero_claude.zotero.search import normalise_doi
+        from zotero_word_mcp.zotero.search import normalise_doi
 
         bare = "10.1000/j.example.2021.100123"
         for form in (
@@ -55,13 +55,13 @@ class TestDoiNormalisation:
             assert normalise_doi(form) == bare
 
     def test_empty_stays_empty(self):
-        from zotero_claude.zotero.search import normalise_doi
+        from zotero_word_mcp.zotero.search import normalise_doi
 
         assert normalise_doi("") == ""
         assert normalise_doi(None) == ""
 
     def test_different_dois_stay_different(self):
-        from zotero_claude.zotero.search import normalise_doi
+        from zotero_word_mcp.zotero.search import normalise_doi
 
         # A preprint and its published version are separate works.
         assert normalise_doi("10.1000/preprint.123/v1") != normalise_doi("10.1000/journal.2024.456")

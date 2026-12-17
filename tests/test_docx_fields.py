@@ -14,7 +14,7 @@ from pathlib import Path
 import pytest
 from lxml import etree
 
-from zotero_claude.word import docx_fields as df
+from zotero_word_mcp.word import docx_fields as df
 
 FIXTURES = Path(__file__).parent / "fixtures"
 W = df.W

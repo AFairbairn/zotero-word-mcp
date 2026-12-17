@@ -7,7 +7,7 @@ from pathlib import Path
 import httpx
 import pytest
 
-from zotero_claude.zotero.attach import (
+from zotero_word_mcp.zotero.attach import (
     DownloadFailed,
     attachment_payload,
     check_download,

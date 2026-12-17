@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from zotero_claude.zotero.write import apply_metadata_changes
+from zotero_word_mcp.zotero.write import apply_metadata_changes
 
 SCHEMA = {
     "itemTypes": [
@@ -111,7 +111,7 @@ def test_notes_are_not_edited_here():
 
 
 def test_type_change_moves_base_fields_both_ways():
-    from zotero_claude.zotero.write import type_change_body
+    from zotero_word_mcp.zotero.write import type_change_body
 
     to_section = type_change_body(
         {"itemType": "journalArticle", "publicationTitle": "J", "title": "T"}, SCHEMA, "bookSection"
@@ -124,7 +124,7 @@ def test_type_change_moves_base_fields_both_ways():
 
 
 def test_type_change_leaves_unmapped_fields_to_zotero():
-    from zotero_claude.zotero.write import type_change_body
+    from zotero_word_mcp.zotero.write import type_change_body
 
     body = type_change_body(
         {"itemType": "journalArticle", "pages": "1-9", "DOI": "10.1/x"}, SCHEMA, "bookSection"
@@ -133,7 +133,7 @@ def test_type_change_leaves_unmapped_fields_to_zotero():
 
 
 def test_new_item_from_metadata():
-    from zotero_claude.zotero.write import build_item
+    from zotero_word_mcp.zotero.write import build_item
 
     item = build_item(
         SCHEMA,
@@ -150,7 +150,7 @@ def test_new_item_from_metadata():
 
 
 def test_new_item_needs_a_title_and_valid_fields():
-    from zotero_claude.zotero.write import build_item
+    from zotero_word_mcp.zotero.write import build_item
 
     with pytest.raises(ValueError, match="title"):
         build_item(SCHEMA, "journalArticle", {"date": "2004"}, None)

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from zotero_claude.zotero.client import Library
-from zotero_claude.zotero.filing import LINKED, copy_body, linked_copy
+from zotero_word_mcp.zotero.client import Library
+from zotero_word_mcp.zotero.filing import LINKED, copy_body, linked_copy
 
 GROUP = Library("group", "77", "Lab")
 USER = Library("user", "0", "My Library")

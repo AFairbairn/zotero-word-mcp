@@ -1,5 +1,5 @@
 [project]
-name = "zotero-claude"
+name = "zotero-word-mcp"
 version = "0.2.0"
 description = "MCP server that gives Claude a local Zotero library, including group libraries, and live Zotero citation fields in Microsoft Word."
 readme = "README.md"
@@ -31,11 +31,11 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/AFairbairn/zotero-claude"
-Issues = "https://github.com/AFairbairn/zotero-claude/issues"
+Homepage = "https://github.com/AFairbairn/zotero-word-mcp"
+Issues = "https://github.com/AFairbairn/zotero-word-mcp/issues"
 
 [project.scripts]
-zotero-claude = "zotero_claude.server:main"
+zotero-word-mcp = "zotero_word_mcp.server:main"
 
 [dependency-groups]
 dev = ["pytest>=8.0", "ruff>=0.8"]
@@ -45,7 +45,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/zotero_claude"]
+packages = ["src/zotero_word_mcp"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -61,4 +61,4 @@ ignore = ["E501"]
 
 [tool.ruff.lint.per-file-ignores]
 # The AppleScript sources hold tabs and long lines that are part of the script.
-"src/zotero_claude/word/inword.py" = ["W191", "E101"]
+"src/zotero_word_mcp/word/inword.py" = ["W191", "E101"]

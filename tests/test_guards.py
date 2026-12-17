@@ -5,11 +5,11 @@ from __future__ import annotations
 import httpx
 import pytest
 
-from zotero_claude.config import Settings
-from zotero_claude.word import applescript, inword
-from zotero_claude.zotero import attach
-from zotero_claude.zotero.search import _within_years
-from zotero_claude.zotero.write import _looks_unauthorised
+from zotero_word_mcp.config import Settings
+from zotero_word_mcp.word import applescript, inword
+from zotero_word_mcp.zotero import attach
+from zotero_word_mcp.zotero.search import _within_years
+from zotero_word_mcp.zotero.write import _looks_unauthorised
 
 
 class TestWriteScope:
@@ -113,7 +113,7 @@ def test_references_heading_must_be_the_whole_line():
     ],
 )
 def test_data_dir_is_read_from_the_profile_on_each_system(tmp_path, monkeypatch, profiles):
-    from zotero_claude.config import find_data_dir
+    from zotero_word_mcp.config import find_data_dir
 
     prefs = tmp_path / profiles / "abc.default" / "prefs.js"
     prefs.parent.mkdir(parents=True)

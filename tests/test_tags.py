@@ -1,6 +1,6 @@
 """Removing tags leaves the others, and their type, untouched."""
 
-from zotero_claude.zotero.write import without_tags
+from zotero_word_mcp.zotero.write import without_tags
 
 TAGS = [{"tag": "include"}, {"tag": "to_check"}, {"tag": "Parrots", "type": 1}, {"tag": "excluded"}]
 

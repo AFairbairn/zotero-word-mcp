@@ -1934,7 +1934,7 @@ wheels = [
 ]
 
 [[package]]
-name = "zotero-claude"
+name = "zotero-word-mcp"
 version = "0.2.0"
 source = { editable = "." }
 dependencies = [

@@ -1,9 +1,19 @@
-# zotero-claude
+# zotero-word-mcp
 
-An MCP server that gives Claude access to the Zotero library on your computer,
-including shared group libraries, and puts live Zotero citation fields into
-Microsoft Word documents. The fields renumber and restyle like ones you added
-by hand.
+An MCP server that puts live Zotero citations into Microsoft Word documents,
+and gives Claude, or another AI app that supports MCP, access to the Zotero
+library on your computer, including shared group libraries. The citations
+renumber and restyle like ones you added with Zotero's Word plugin.
+
+Other Zotero MCP servers search and edit a library. This one also cites in
+Word: Claude names a phrase in your document and the items that support it,
+and a real Zotero field goes in after the phrase.
+
+> **This project is vibecoded.** Claude wrote the code, directed and tested by
+> a researcher, not a professional software developer. It has automated tests
+> and was checked against a real Zotero library and real Word documents, but
+> it has not had an independent code review. Keep a backup of documents you
+> use it on, and check its changes to your library.
 
 It runs on your machine and talks to the Zotero app over Zotero's local API.
 No Zotero account, API key or sync is needed. Two features reach the
@@ -47,8 +57,8 @@ project or by Anthropic.
 ## Install
 
 ```bash
-git clone https://github.com/AFairbairn/zotero-claude.git
-cd zotero-claude
+git clone https://github.com/AFairbairn/zotero-word-mcp.git
+cd zotero-word-mcp
 uv sync
 ```
 
@@ -59,7 +69,7 @@ Claude Desktop, in `~/Library/Application Support/Claude/claude_desktop_config.j
   "mcpServers": {
     "zotero": {
       "command": "uv",
-      "args": ["run", "--directory", "/path/to/zotero-claude", "zotero-claude"]
+      "args": ["run", "--directory", "/path/to/zotero-word-mcp", "zotero-word-mcp"]
     }
   }
 }
@@ -68,7 +78,7 @@ Claude Desktop, in `~/Library/Application Support/Claude/claude_desktop_config.j
 Claude Code:
 
 ```bash
-claude mcp add --scope user zotero -- uv run --directory /path/to/zotero-claude zotero-claude
+claude mcp add --scope user zotero -- uv run --directory /path/to/zotero-word-mcp zotero-word-mcp
 ```
 
 Copy `skills/zotero-citing` into your skills directory to teach Claude the
@@ -84,14 +94,14 @@ personal library until you allow more, because a group library is shared and
 a change there is visible to everyone in the group.
 
 To allow particular groups, list them by name in
-`ZOTERO_CLAUDE_WRITE_LIBRARIES`, separated by commas. Group ids work too.
+`ZOTERO_WORD_MCP_WRITE_LIBRARIES`, separated by commas. Group ids work too.
 `zotero_status` lists your groups and shows which ones Claude can change.
 
 ```json
-"env": { "ZOTERO_CLAUDE_WRITE_LIBRARIES": "Lab Papers, Reading Group" }
+"env": { "ZOTERO_WORD_MCP_WRITE_LIBRARIES": "Lab Papers, Reading Group" }
 ```
 
-To allow every group you can edit, set `ZOTERO_CLAUDE_WRITE_SCOPE` to `all`.
+To allow every group you can edit, set `ZOTERO_WORD_MCP_WRITE_SCOPE` to `all`.
 
 ## Settings
 
@@ -99,13 +109,13 @@ All optional, set as environment variables.
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `ZOTERO_CLAUDE_STYLE` | `apa` | Citation style for new documents, by name or style id |
-| `ZOTERO_CLAUDE_WRITE_SCOPE` | `user` | `user` (personal library), `all` (every library you can edit), or `none` |
-| `ZOTERO_CLAUDE_WRITE_LIBRARIES` | none | Group names or ids, separated by commas, that may also be changed |
-| `ZOTERO_CLAUDE_DATA_DIR` | found automatically | Zotero's data directory |
-| `ZOTERO_CLAUDE_API_BASE` | `http://127.0.0.1:23119` | Where Zotero listens |
-| `ZOTERO_CLAUDE_TIMEOUT` | `30` | Seconds to wait for Zotero |
-| `ZOTERO_CLAUDE_APP_NAME` | `Claude (zotero-claude)` | The name Zotero shows when it asks for permission |
+| `ZOTERO_WORD_MCP_STYLE` | `apa` | Citation style for new documents, by name or style id |
+| `ZOTERO_WORD_MCP_WRITE_SCOPE` | `user` | `user` (personal library), `all` (every library you can edit), or `none` |
+| `ZOTERO_WORD_MCP_WRITE_LIBRARIES` | none | Group names or ids, separated by commas, that may also be changed |
+| `ZOTERO_WORD_MCP_DATA_DIR` | found automatically | Zotero's data directory |
+| `ZOTERO_WORD_MCP_API_BASE` | `http://127.0.0.1:23119` | Where Zotero listens |
+| `ZOTERO_WORD_MCP_TIMEOUT` | `30` | Seconds to wait for Zotero |
+| `ZOTERO_WORD_MCP_APP_NAME` | `zotero-word-mcp` | The name Zotero shows when it asks for permission |
 
 ## Tools
 

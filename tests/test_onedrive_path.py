@@ -1,6 +1,6 @@
 """Mapping the web address Word reports for OneDrive files to the file on disk."""
 
-from zotero_claude.word.applescript import local_path
+from zotero_word_mcp.word.applescript import local_path
 
 
 def test_onedrive_address_maps_to_the_synced_file(tmp_path):

@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from zotero_claude.zotero.merge import plan_merge
-from zotero_claude.zotero.write import check_item_type, item_uri
+from zotero_word_mcp.zotero.merge import plan_merge
+from zotero_word_mcp.zotero.write import check_item_type, item_uri
 
 LIB = {"type": "user", "id": 42}
 

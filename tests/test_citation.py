@@ -9,10 +9,10 @@ import httpx
 import pytest
 from lxml import etree
 
-from zotero_claude.word import inword, verify
-from zotero_claude.word.citation import ItemInfo, ItemNotFound, build_citation, source, zotero_lookup
-from zotero_claude.word.docx_fields import W_NS, W
-from zotero_claude.word.refs import ItemRef, RefError, parse_uri
+from zotero_word_mcp.word import inword, verify
+from zotero_word_mcp.word.citation import ItemInfo, ItemNotFound, build_citation, source, zotero_lookup
+from zotero_word_mcp.word.docx_fields import W_NS, W
+from zotero_word_mcp.word.refs import ItemRef, RefError, parse_uri
 
 
 def field_json(citation) -> dict:

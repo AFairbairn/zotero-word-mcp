@@ -31,7 +31,7 @@ from .write import NOT_EDITABLE_TYPES, _with_write_key
 PDF_MAGIC = b"%PDF-"
 DOWNLOAD_HEADERS = {
     # Some publishers refuse requests with no browser-like User-Agent.
-    "User-Agent": "Mozilla/5.0 (Macintosh) zotero-claude",
+    "User-Agent": "Mozilla/5.0 (Macintosh) zotero-word-mcp",
     "Accept": "application/pdf,application/octet-stream;q=0.9,*/*;q=0.5",
 }
 
@@ -198,7 +198,7 @@ def attach_file(
     if parent.get("itemType") in NOT_EDITABLE_TYPES:
         raise ValueError(f"{key} is a {parent['itemType']}. Attach the file to the paper it belongs to.")
 
-    with tempfile.TemporaryDirectory(prefix="zotero-claude-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="zotero-word-mcp-") as tmp:
         if re.match(r"https?://", source.strip(), re.I):
             path = download(source.strip(), Path(tmp))
         else:

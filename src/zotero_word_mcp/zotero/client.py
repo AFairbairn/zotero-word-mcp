@@ -202,8 +202,8 @@ class ZoteroClient:
             raise WriteNotPermitted(
                 f"Changing {library.name} is not allowed. This server may change "
                 f"{self.settings.write_scope_description()}. To allow it, add "
-                f'"{library.name}" to ZOTERO_CLAUDE_WRITE_LIBRARIES in the server\'s settings '
-                "and restart Claude, or set ZOTERO_CLAUDE_WRITE_SCOPE to all."
+                f'"{library.name}" to ZOTERO_WORD_MCP_WRITE_LIBRARIES in the server\'s settings '
+                "and restart Claude, or set ZOTERO_WORD_MCP_WRITE_SCOPE to all."
             )
 
     def may_write(self, library: Library) -> bool:

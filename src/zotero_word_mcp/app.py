@@ -15,10 +15,10 @@ from fastmcp.exceptions import ToolError
 from .config import settings
 from .zotero.client import ZoteroClient
 
-log = logging.getLogger("zotero_claude")
+log = logging.getLogger("zotero_word_mcp")
 
 mcp = FastMCP(
-    "zotero-claude",
+    "zotero-word-mcp",
     instructions=(
         "Search and read a local Zotero library, file and copy items between its "
         "libraries and collections, render citations, and put live Zotero citation "

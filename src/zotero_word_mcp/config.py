@@ -22,7 +22,7 @@ DEFAULT_STYLE = "http://www.zotero.org/styles/apa"
 # Zotero installs a style it does not have when one is requested, which means a
 # typo can permanently add a style to someone's library and costs a network
 # round trip. Requests are checked against the installed list first.
-APP_NAME = "Claude (zotero-claude)"
+APP_NAME = "zotero-word-mcp"
 
 
 def find_data_dir() -> str:
@@ -91,13 +91,13 @@ class Settings:
     @classmethod
     def from_env(cls) -> Settings:
         return cls(
-            api_base=os.environ.get("ZOTERO_CLAUDE_API_BASE", DEFAULT_API_BASE).rstrip("/"),
-            data_dir=os.environ.get("ZOTERO_CLAUDE_DATA_DIR") or find_data_dir(),
-            default_style=os.environ.get("ZOTERO_CLAUDE_STYLE", DEFAULT_STYLE),
-            app_name=os.environ.get("ZOTERO_CLAUDE_APP_NAME", APP_NAME),
-            write_scope=os.environ.get("ZOTERO_CLAUDE_WRITE_SCOPE", "user").strip().lower(),
-            write_libraries=tuple(_list("ZOTERO_CLAUDE_WRITE_LIBRARIES")),
-            request_timeout=_number("ZOTERO_CLAUDE_TIMEOUT", 30.0),
+            api_base=os.environ.get("ZOTERO_WORD_MCP_API_BASE", DEFAULT_API_BASE).rstrip("/"),
+            data_dir=os.environ.get("ZOTERO_WORD_MCP_DATA_DIR") or find_data_dir(),
+            default_style=os.environ.get("ZOTERO_WORD_MCP_STYLE", DEFAULT_STYLE),
+            app_name=os.environ.get("ZOTERO_WORD_MCP_APP_NAME", APP_NAME),
+            write_scope=os.environ.get("ZOTERO_WORD_MCP_WRITE_SCOPE", "user").strip().lower(),
+            write_libraries=tuple(_list("ZOTERO_WORD_MCP_WRITE_LIBRARIES")),
+            request_timeout=_number("ZOTERO_WORD_MCP_TIMEOUT", 30.0),
         )
 
     def may_write_to(self, library_type: str, library_id: str, name: str = "") -> bool:
